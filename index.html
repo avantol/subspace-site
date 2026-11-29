@@ -66,7 +66,11 @@
   .btn-primary { background: linear-gradient(135deg, var(--accent), #38bdf8);
                  color: #04121a; box-shadow: 0 8px 30px rgba(94,234,212,0.25); }
   .btn-ghost { border-color: var(--card-b); color: var(--text); background: var(--card); }
-  nav .btn { padding: 8px 16px; font-size: 14px; }
+  nav .btn { padding: 8px 16px; font-size: 14px; white-space: nowrap; }
+  nav .navbtns { display: flex; gap: 10px; }
+  /* two-line button: main text, smaller line below */
+  .btn.two { flex-direction: column; gap: 1px; padding: 10px 26px; line-height: 1.3; text-align: center; }
+  .btn.two small { font-size: 12.5px; font-weight: 500; opacity: 0.85; }
 
   /* hero */
   .hero { position: relative; overflow: hidden; padding: 96px 0 64px; }
@@ -239,13 +243,19 @@
     .compat { grid-template-columns: 1fr 1fr; }
     nav .wrap { gap: 22px; }
   }
-  @media (max-width: 660px) {
-    /* phone portrait: brand + Download on the first row, the links on a second */
+  @media (max-width: 880px) {
+    /* chosen: 880 px, the width below which brand + links + two Download buttons no longer fit on one row.
+       Brand + Download buttons on the first row, the links on a second */
     nav .wrap { flex-wrap: wrap; height: auto; gap: 6px 16px; padding-top: 10px; padding-bottom: 8px; }
     nav .links { order: 3; width: 100%; margin-left: 0; justify-content: center; gap: 18px; }
     nav .links a { padding: 4px 0; }
-    nav .btn { margin-left: auto; }
+    nav .navbtns { margin-left: auto; }
     section, header { scroll-margin-top: 100px; }
+  }
+  @media (max-width: 430px) {
+    /* phone portrait: the two Download buttons take a row of their own, so the bar is three rows */
+    nav .navbtns { width: 100%; justify-content: center; }
+    section, header { scroll-margin-top: 160px; }
   }
   @media (max-width: 600px) {
     body { font-size: 16px; }
@@ -271,7 +281,10 @@
       <a href="#phone">Phone</a>
       <a href="#meshtastic">Meshtastic</a>
     </div>
-    <a class="btn btn-primary" href="https://github.com/avantol/Subspace-Edition/releases/latest">Download</a>
+    <div class="navbtns">
+      <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9nhk74bnkxkc">Download (Windows)</a>
+      <a class="btn btn-primary" href="https://github.com/avantol/Subspace-Edition/releases/latest">Download (All)</a>
+    </div>
   </div>
 </nav>
 
@@ -286,7 +299,8 @@
       every JS8 program on the air.</p>
     <p class="newsline"><a href="#meshtastic"><b>New</b> JS8 away from the shack, from a pocket Meshtastic radio. <em>See how</em></a></p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/avantol/Subspace-Edition/releases/latest">Download free</a>
+      <a class="btn btn-primary two" href="https://apps.microsoft.com/detail/9nhk74bnkxkc">Download free (Microsoft Store)<small>easy, secure, no signup!</small></a>
+      <a class="btn btn-primary two" href="https://github.com/avantol/Subspace-Edition/releases/latest">Download free<small>Windows, Linux, Mac, Raspi at Github</small></a>
       <a class="btn btn-ghost" href="https://groups.io/g/Subspace/message/378">Your first JTTY QSO, click by click</a>
     </div>
     <p class="fine">Windows, macOS, Linux and Raspberry Pi. Open source (GPLv3). Installs beside your current JS8 program.</p>
@@ -521,7 +535,8 @@
     <p class="sub" style="margin:0 auto 32px">Free and open source. Questions, ideas and
       how-tos are in the Subspace discussion group.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/avantol/Subspace-Edition/releases/latest">Download free</a>
+      <a class="btn btn-primary two" href="https://apps.microsoft.com/detail/9nhk74bnkxkc">Download free (Microsoft Store)<small>easy, secure, no signup!</small></a>
+      <a class="btn btn-primary two" href="https://github.com/avantol/Subspace-Edition/releases/latest">Download free<small>Windows, Linux, Mac, Raspi at Github</small></a>
       <a class="btn btn-ghost" href="https://groups.io/g/Subspace/topics">Join the discussion</a>
     </div>
   </div>
